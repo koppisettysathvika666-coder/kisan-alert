@@ -1,0 +1,262 @@
+# 🌾 Kisan Alert – Smart Water, Crop & Advisory System
+
+> **AI-powered agriculture platform for Indian farmers** — offering real-time crop disease detection, intelligent irrigation advisory, multilingual voice assistance, and live weather insights.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB?logo=react)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?logo=nodedotjs)](https://nodejs.org/)
+[![Firebase](https://img.shields.io/badge/Database-Firebase%20Firestore-FFCA28?logo=firebase)](https://firebase.google.com/)
+[![Google Gemini](https://img.shields.io/badge/AI-Gemini%201.5%20Flash-4285F4?logo=google)](https://ai.google.dev/)
+
+---
+
+## 📋 Table of Contents
+- [About the Project](#-about-the-project)
+- [Hackathon Tech Stack](#-hackathon-tech-stack)
+- [Key Features](#-key-features)
+- [Project Architecture & Structure](#-project-architecture--structure)
+- [Quick Start Guide](#-quick-start-guide)
+- [API Endpoints](#-api-endpoints)
+- [Database Schema (Firestore)](#-database-schema-firestore)
+- [AI & Voice Capabilities](#-ai--voice-capabilities)
+- [Deployment Guide](#-deployment-guide)
+- [License](#-license)
+
+---
+
+## 💡 About the Project
+
+**Kisan Alert** is designed to empower smallholder and rural farmers across India by delivering actionable, data-driven agricultural insights directly in their native language. Powered by **Google Gemini 1.5 Flash multimodal AI**, native Web Speech APIs, and real-time OpenWeather data, Kisan Alert bridges the gap between complex agritech and user-friendly farmer advisory.
+
+---
+
+## 🏆 Hackathon Tech Stack
+
+| Layer | Technology & Tools |
+|---|---|
+| **Frontend** | React 18, TypeScript, Tailwind CSS v4, Vite, Lucide Icons |
+| **Backend** | Node.js, Express.js, TypeScript |
+| **Database & Auth** | Firebase Firestore, Firebase Authentication |
+| **Storage** | Firebase Storage |
+| **Artificial Intelligence** | Google Gemini 1.5 Flash (Multimodal & Text models) |
+| **Geospatial & Maps** | Leaflet.js with OpenStreetMap tiles |
+| **Weather & Climate** | OpenWeatherMap API & Evapotranspiration ($ET_0$) calculation |
+| **Communication** | Twilio SMS API (Emergency broadcast alerts) |
+| **Voice & Speech** | Web Speech API (`SpeechRecognition` & `SpeechSynthesis`) |
+| **Deployment** | Vercel (Frontend), Firebase Hosting / Render (Backend) |
+
+---
+
+## ✨ Key Features
+
+### 🧑‍🌾 Farmer Dashboard
+* **AI Crop Recommendation**: Analyzes soil NPK values, pH level, and moisture to rank top crop choices with tailor-made fertilizer application schedules.
+* **Disease Detection**: Upload plant/leaf photos to receive diagnostic reports powered by Gemini Vision, detailing both organic and chemical treatment options.
+* **Irrigation Advisory**: Calculates daily crop evapotranspiration ($ET_0$) using live temperature, humidity, and wind speed to recommend precise watering schedules.
+* **Live Weather Insights**: Real-time localized weather monitoring and 5-day forecasts.
+* **Interactive Farm Mapping**: Leaflet-powered map pin selector for pinpointing precise field coordinates.
+* **Voice Assistant (Kisan Mitra)**: Hands-free voice query input and speech response playback in English, Telugu, and Hindi.
+
+### 👨‍🔬 Expert Advisory Panel
+* Review unresolved farmer queries paired with field soil data and interactive GPS locations.
+* Respond to farmers via text or voice recording dictation.
+* Monitor resolution metrics and advisory history.
+
+### 🛡️ Admin Control Panel
+* Oversee farmer and expert accounts.
+* Send instant emergency SMS weather/pest broadcast alerts to registered farmers via Twilio.
+* Analytics dashboard displaying resolution rates, active users, and system performance.
+
+### 🌐 Multilingual Accessibility
+* Complete UI localized in **English**, **తెలుగు (Telugu)**, and **हिन्दी (Hindi)**.
+* Language-matched speech-to-text recognition and text-to-speech narration.
+
+---
+
+## 📁 Project Architecture & Structure
+
+```
+kisan-alert/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── firebase.ts          # Firebase Admin SDK initialization
+│   │   │   └── gemini.ts            # Google Gemini AI client configuration
+│   │   ├── controllers/
+│   │   │   ├── aiController.ts      # Crop recommendation & disease detection logic
+│   │   │   ├── weatherController.ts # OpenWeather & irrigation math engine
+│   │   │   └── smsController.ts     # Twilio SMS dispatch & broadcast notifications
+│   │   ├── routes/
+│   │   │   └── index.ts             # RESTful API route declarations
+│   │   └── index.ts                 # Express application entry point
+│   ├── .env.example                 # Backend environment variable template
+│   ├── package.json
+│   └── tsconfig.json
+│
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── common/              # Navbar, Sidebar, and Stats UI cards
+    │   │   ├── maps/                # Leaflet farm mapping components
+    │   │   └── speech/              # Multilingual Voice Assistant (STT/TTS)
+    │   ├── context/
+    │   │   ├── AuthContext.tsx       # Firebase authentication state manager
+    │   │   └── LanguageContext.tsx   # Internationalization (i18n) context
+    │   ├── firebase/
+    │   │   └── config.ts             # Firebase client SDK initialization
+    │   ├── locales/                 # Translation dictionary files (en, te, hi)
+    │   ├── pages/                   # Login, Register, Farmer, Expert, and Admin views
+    │   ├── App.tsx                  # Core app router & layout wrapper
+    │   └── main.tsx                 # React DOM entry point
+    ├── .env.example                 # Frontend environment variable template
+    ├── package.json
+    └── vite.config.ts
+```
+
+---
+
+## 🚀 Quick Start Guide
+
+### Prerequisites
+- **Node.js**: v18.x or higher
+- **npm**: v9.x or higher
+- **Git** installed on your local machine
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/mummanadeviprasad456-dev/kisan-alert.git
+cd kisan-alert
+```
+
+### 2. Install Dependencies
+
+```bash
+# Install root script dependencies
+npm install
+
+# Install both backend and frontend dependencies simultaneously
+npm run install:all
+```
+
+### 3. Configure Environment Variables
+
+#### Backend Configuration
+Copy `.env.example` to `.env` inside the `backend` directory:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Update `backend/.env` with your API keys:
+```env
+PORT=5000
+GEMINI_API_KEY=your_gemini_api_key
+OPENWEATHER_API_KEY=your_openweather_api_key
+FIREBASE_PROJECT_ID=your_firebase_project_id
+FIREBASE_CLIENT_EMAIL=your_service_account_email
+FIREBASE_PRIVATE_KEY="your_service_account_private_key"
+TWILIO_ACCOUNT_SID=your_twilio_sid         # Optional - mocked if absent
+TWILIO_AUTH_TOKEN=your_twilio_token        # Optional
+TWILIO_PHONE_NUMBER=your_twilio_phone      # Optional
+```
+
+#### Frontend Configuration
+Copy `.env.example` to `.env` inside the `frontend` directory:
+
+```bash
+cd ../frontend
+cp .env.example .env
+```
+
+Update `frontend/.env` with your Firebase web app config:
+```env
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_id
+VITE_FIREBASE_APP_ID=your_app_id
+VITE_BACKEND_URL=http://localhost:5000
+```
+
+### 4. Run Development Server
+
+From the project root directory:
+
+```bash
+# Concurrently launch both backend and frontend servers
+npm run dev
+```
+
+Alternatively, run services independently:
+- **Backend API**: `npm run dev:backend` (runs on `http://localhost:5000`)
+- **Frontend App**: `npm run dev:frontend` (runs on `http://localhost:5173`)
+
+> 💡 **Demo Mode Available**: If Firebase credentials are not yet configured, click any demo login button on the sign-in page (**Farmer**, **Expert**, or **Admin**) to test the application immediately with realistic mock data!
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | System health check endpoint |
+| `GET` | `/api/weather?lat={lat}&lon={lon}` | Fetches live weather conditions & 5-day forecast |
+| `POST` | `/api/weather/irrigation` | Computes soil water requirement ($ET_0$) |
+| `POST` | `/api/ai/crop-recommendation` | Returns AI crop rankings & fertilizer strategy |
+| `POST` | `/api/ai/disease-detection` | Analyzes crop image for disease identification |
+| `POST` | `/api/ai/advisory` | Gemini AI natural language chat response |
+| `POST` | `/api/sms/send` | Dispatches single SMS notification |
+| `POST` | `/api/sms/bulk` | Dispatches bulk weather/pest emergency alerts |
+
+---
+
+## 🗄️ Database Schema (Firestore)
+
+| Collection | Description & Content |
+|---|---|
+| `users` | User profile records (Farmer / Expert / Admin roles, profile attributes) |
+| `farms` | Farm field profiles, GPS coordinates, soil metrics (NPK, pH, moisture) |
+| `disease_reports` | Historical image scan reports and Gemini diagnosis findings |
+| `advisories` | Farmer support requests, voice recordings, and expert resolution notes |
+| `alerts` | System broadcast log for emergency SMS and push alerts |
+
+---
+
+## 🤖 AI & Voice Capabilities
+
+* **Multimodal Crop Diagnosis**: Powered by `gemini-1.5-flash`. Analyzes visual patterns on crop leaves to detect diseases such as Black Spot, Rust, Blight, or Powdery Mildew, providing immediate treatment procedures.
+* **Smart Advisory Engine**: Contextual LLM assistant that factors in soil test results, weather forecasts, and crop growth stage.
+* **Native Multilingual Voice Engine**: Utilizes browser-native Web Speech APIs for speech-to-text recognition in `en-IN`, `te-IN`, and `hi-IN`, paired with neural voice text-to-speech playback.
+
+---
+
+## 🚢 Deployment Guide
+
+### Frontend Deployment (Vercel)
+1. Import your GitHub repository (`kisan-alert`) into Vercel.
+2. Set the Root Directory to `frontend`.
+3. Configure environment variables matching `frontend/.env.example`.
+4. Deploy with build command `npm run build` and output directory `dist`.
+
+### Backend Deployment (Render / Railway)
+1. Create a Web Service connected to the GitHub repository.
+2. Set Root Directory to `backend`.
+3. Set Build Command: `npm install && npm run build`
+4. Set Start Command: `npm start`
+5. Configure environment variables in the service dashboard.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for details.
+
+---
+
+<p align="center">
+  <b>Built for Indian Farmers 🌾 | Kisan Alert Team</b>
+</p>
